@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Phone, MapPin, Clock, Globe, Facebook, Youtube, MessageCircle, ArrowRight } from 'lucide-react';
+import { Phone, MapPin, Clock, Globe, Facebook, Youtube, MessageCircle, CalendarCheck } from 'lucide-react';
 import {
   locations,
   telHref,
@@ -83,26 +83,30 @@ export default function Footer() {
 
           <div>
             <h3 className="font-bold text-white mb-4 text-sm uppercase tracking-wider">Get in Touch</h3>
-            <div className="space-y-3">
-              <a
-                href={telHref('01711780957')}
-                className="text-sm flex items-center gap-2 hover:text-white transition-colors"
-                style={{ color: '#bfdbfe' }}
+            <p className="text-sm leading-relaxed mb-4 max-w-xs" style={{ color: '#bfdbfe' }}>
+              Questions about treatment? Call us, message on WhatsApp, or book online.
+            </p>
+            <a
+              href={telHref('01711780957')}
+              className="mb-5 inline-flex items-center gap-2 text-base font-semibold text-white hover:text-[#FF8B60] transition-colors"
+            >
+              <Phone size={16} style={{ color: '#5BA5FF' }} /> 01711-780957
+            </a>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                to="/book"
+                className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#FF6B35] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#E05520]"
               >
-                <Phone size={15} style={{ color: '#5BA5FF' }} /> 01711-780957
-              </a>
+                <CalendarCheck size={16} /> Book Appointment
+              </Link>
               <a
                 href="https://wa.me/8801711780957?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20treatment."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-white text-sm transition-all hover:opacity-90"
-                style={{ backgroundColor: '#25D366' }}
+                className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/20"
               >
-                <MessageCircle size={16} /> WhatsApp
+                <MessageCircle size={16} style={{ color: '#25D366' }} /> WhatsApp
               </a>
-              <Link to="/book" className="btn-primary text-sm px-4 py-2.5 w-full justify-center">
-                Book Appointment <ArrowRight size={15} />
-              </Link>
             </div>
           </div>
         </div>
