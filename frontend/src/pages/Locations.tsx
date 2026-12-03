@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { MapPin, Phone, Clock, Globe, ArrowRight, Bus, Car } from 'lucide-react';
+import PageHeroBackground from '../components/PageHeroBackground';
 import { buildTitle } from '../utils/seoHelpers';
 import { locations, telHref, websiteLabel, mapEmbedSrc } from '../data/locations';
 
@@ -24,8 +25,9 @@ export default function Locations() {
         <meta name="description" content="Banani Clinic has three convenient chambers in Banani, Dhaka. Find directions, hours, and contact info for each location." />
       </Helmet>
       <div ref={ref}>
-        <section className="relative py-28 md:py-36" style={{ background: 'linear-gradient(135deg, #1A3A5C 0%, #2B7CC1 100%)' }}>
-          <div className="container-custom text-center">
+        <section className="relative overflow-hidden py-28 md:py-36" style={{ background: 'linear-gradient(135deg, #1A3A5C 0%, #2B7CC1 100%)' }}>
+          <PageHeroBackground src="/clinic.jpeg" position="object-[center_80%]" blur />
+          <div className="container-custom relative z-10 text-center">
             <span className="badge mb-4 border border-white/30" style={{ backgroundColor: 'rgba(255,255,255,0.1)', color: '#bfdbfe' }}>Find Us</span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-6 fade-in">Three Convenient Locations</h1>
             <p className="text-lg md:text-xl max-w-2xl mx-auto fade-in" style={{ color: '#bfdbfe' }}>All our chambers are located in Banani, Dhaka — easily accessible from all parts of the city.</p>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import BlogCard from "../components/BlogCard";
 import LoadingSpinner from "../components/LoadingSpinner";
+import PageHeroBackground from "../components/PageHeroBackground";
 import api from "../lib/api";
 import { buildTitle } from "../utils/seoHelpers";
 
@@ -63,12 +64,13 @@ export default function Blog() {
       </Helmet>
       <div ref={ref}>
         <section
-          className="relative py-28 md:py-36"
+          className="relative overflow-hidden py-28 md:py-36"
           style={{
             background: "linear-gradient(135deg, #1A3A5C 0%, #2B7CC1 100%)",
           }}
         >
-          <div className="container-custom text-center">
+          <PageHeroBackground src="/service_icon/Dental X-ray.jpeg" />
+          <div className="container-custom relative z-10 text-center">
             <span
               className="badge mb-4 border border-white/30"
               style={{

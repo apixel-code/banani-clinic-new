@@ -11,6 +11,7 @@ import {
 import { useEffect, useRef } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
+import PageHeroBackground from "../components/PageHeroBackground";
 import { buildTitle } from "../utils/seoHelpers";
 import founderImage from "/Aslam.jpg";
 
@@ -115,12 +116,13 @@ export default function About() {
       <div ref={ref}>
         {/* HERO */}
         <section
-          className="relative py-28 md:py-36 flex items-center"
+          className="relative overflow-hidden py-28 md:py-36 flex items-center"
           style={{
             background: "linear-gradient(135deg, #1A3A5C 0%, #2B7CC1 100%)",
           }}
         >
-          <div className="container-custom relative z-10 text-center">
+          <PageHeroBackground src="/slider-01.jpeg" />
+          <div className="container-custom relative z-10 w-full text-center">
             <span
               className="badge mb-4 border border-white/30 text-sm"
               style={{
