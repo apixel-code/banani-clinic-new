@@ -1,7 +1,6 @@
 import {
   ArrowRight,
   Award,
-  ChevronLeft,
   ChevronRight,
   Clock,
   GraduationCap,
@@ -21,32 +20,10 @@ import { useCounter } from "../hooks/useScrollAnimation";
 import api from "../lib/api";
 import { CLINIC_SCHEMA, DOCTOR_SCHEMA } from "../utils/seoHelpers";
 
-type HeroSlide = {
-  src: string;
-  alt: string;
-};
-
-const heroSlides: HeroSlide[] = [
-  {
-    src: "/newBanner.jpeg",
-    alt: "Prof. Dr. Aslam Almehdi — Banani Clinic",
-  },
-  {
-    src: "/slider-01.jpeg",
-    alt: "Banani Clinic modern dental treatment room",
-  },
-  {
-    src: "/slider-02.jpeg",
-    alt: "Banani Clinic dental equipment and technology",
-  },
-  {
-    src: "/slider-03.jpeg",
-    alt: "Banani Clinic specialist at a dental exhibition",
-  },
-  {
-    src: "/slider-04.jpeg",
-    alt: "Banani Clinic advanced dental care and services",
-  },
+const heroHighlights = [
+  { icon: <Award size={18} />, text: "15+ Years of Excellence" },
+  { icon: <Star size={18} />, text: "1500+ Patients Treated" },
+  { icon: <GraduationCap size={18} />, text: "BMDC Reg. No. 871" },
 ];
 
 const consultationDoctors = [
@@ -104,18 +81,7 @@ function StatCounter({
 export default function Home() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [posts, setPosts] = useState<any[]>([]);
-  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
   const [isPainPointsExpanded, setIsPainPointsExpanded] = useState(false);
-
-  const showPreviousHeroSlide = () => {
-    setActiveHeroSlide((current) =>
-      current === 0 ? heroSlides.length - 1 : current - 1,
-    );
-  };
-
-  const showNextHeroSlide = () => {
-    setActiveHeroSlide((current) => (current + 1) % heroSlides.length);
-  };
 
   useEffect(() => {
     api
@@ -124,13 +90,6 @@ export default function Home() {
         setPosts(data || []);
       })
       .catch(() => {});
-  }, []);
-
-  useEffect(() => {
-    const interval = window.setInterval(() => {
-      setActiveHeroSlide((current) => (current + 1) % heroSlides.length);
-    }, 5000);
-    return () => window.clearInterval(interval);
   }, []);
 
   useEffect(() => {
@@ -170,59 +129,73 @@ export default function Home() {
       </Helmet>
 
       <div ref={sectionRef}>
-        {/* HERO SLIDER */}
+        {/* HERO */}
         <section
-          className="relative mt-16 overflow-hidden bg-gray-100 md:mt-20 aspect-[16/9] sm:aspect-[16/7] md:aspect-[21/8] lg:aspect-[24/9] min-h-[260px] sm:min-h-[380px] md:min-h-[480px] lg:min-h-[560px] flex items-center"
-          aria-label="Clinic banner slider"
+          className="relative mt-16 flex min-h-[540px] items-center overflow-hidden md:mt-20 md:min-h-[600px] lg:min-h-[640px]"
+          style={{ backgroundColor: "#0F2238" }}
         >
-          <div
-            className="absolute inset-0 flex h-full transition-transform duration-700 ease-in-out"
-            style={{ transform: `translateX(-${activeHeroSlide * 100}%)` }}
-          >
-            {heroSlides.map((slide) => (
-              <img
-                key={slide.src}
-                src={slide.src}
-                alt={slide.alt}
-                className="h-full w-full flex-none object-cover"
-                draggable={false}
-              />
-            ))}
-          </div>
+          <img
+            src="/slider-01.jpeg"
+            alt=""
+            aria-hidden="true"
+            width={1600}
+            height={758}
+            className="absolute inset-0 h-full w-full object-cover object-center"
+            draggable={false}
+          />
+          {/* Dark on the left so the text reads; the clinic stays visible on the right. */}
+          <div className="absolute inset-0 bg-[#0F2238]/80 md:bg-transparent md:bg-gradient-to-r md:from-[#0F2238]/95 md:via-[#1A3A5C]/80 md:to-[#1A3A5C]/25" />
 
-          {/* Navigation Arrows */}
-          <button
-            type="button"
-            onClick={showPreviousHeroSlide}
-            className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/20 text-white transition-colors hover:bg-black/40 md:left-5 md:h-12 md:w-12"
-            aria-label="Previous banner"
-          >
-            <ChevronLeft size={30} strokeWidth={2.5} />
-          </button>
-          <button
-            type="button"
-            onClick={showNextHeroSlide}
-            className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/20 text-white transition-colors hover:bg-black/40 md:right-5 md:h-12 md:w-12"
-            aria-label="Next banner"
-          >
-            <ChevronRight size={30} strokeWidth={2.5} />
-          </button>
+          <div className="container-custom relative z-10 py-14 md:py-20">
+            <div className="max-w-2xl text-center md:text-left">
+              <span
+                className="badge mb-5 border border-white/25 px-4 py-1.5 text-xs sm:text-sm"
+                style={{ backgroundColor: "rgba(255,255,255,0.1)", color: "#bfdbfe" }}
+              >
+                Dental, Oral & Maxillofacial Surgery · Banani, Dhaka
+              </span>
 
-          {/* Slide Indicators / Dots */}
-          <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 gap-2">
-            {heroSlides.map((_, index) => (
-              <button
-                key={index}
-                type="button"
-                onClick={() => setActiveHeroSlide(index)}
-                className={`h-2.5 rounded-full transition-all duration-300 ${
-                  activeHeroSlide === index
-                    ? "w-8 bg-white shadow-md"
-                    : "w-2.5 bg-white/50 hover:bg-white/75"
-                }`}
-                aria-label={`Go to slide ${index + 1}`}
-              />
-            ))}
+              <h1 className="mb-5 text-3xl font-extrabold leading-tight text-white sm:text-4xl md:text-5xl lg:text-[3.5rem]">
+                Best Dentists & Maxillofacial Surgeons in{" "}
+                <span style={{ color: "#FF8B60" }}>Banani</span>
+              </h1>
+
+              <p
+                className="mx-auto mb-8 max-w-xl text-base leading-relaxed sm:text-lg md:mx-0"
+                style={{ color: "#dbeafe" }}
+              >
+                Led by Prof. Dr. Aslam Almehdi — Ph.D. (Tokyo), M.S. (Korea).
+                Painless dental implants, root canals, cosmetic dentistry and
+                complex oral surgery across three chambers in Banani.
+              </p>
+
+              <div className="flex flex-col justify-center gap-3 sm:flex-row md:justify-start">
+                <Link
+                  to="/book"
+                  className="btn-primary px-7 py-3.5 text-base shadow-xl"
+                >
+                  Book Appointment <ArrowRight size={18} />
+                </Link>
+                <a
+                  href="tel:+8801711780957"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white/70 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-white hover:text-[#1A3A5C]"
+                >
+                  <Phone size={18} /> Call 01711-780957
+                </a>
+              </div>
+
+              <ul className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-3 border-t border-white/15 pt-6 md:justify-start">
+                {heroHighlights.map((item) => (
+                  <li
+                    key={item.text}
+                    className="flex items-center gap-2 text-sm font-medium text-white"
+                  >
+                    <span style={{ color: "#FF8B60" }}>{item.icon}</span>
+                    {item.text}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
