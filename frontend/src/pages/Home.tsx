@@ -146,7 +146,7 @@ export default function Home() {
           {/* Dark on the left so the text reads; the clinic stays visible on the right. */}
           <div className="absolute inset-0 bg-[#0F2238]/80 md:bg-transparent md:bg-gradient-to-r md:from-[#0F2238]/95 md:via-[#1A3A5C]/80 md:to-[#1A3A5C]/25" />
 
-          <div className="container-custom relative z-10 py-14 md:py-20">
+          <div className="container-custom relative z-10 w-full py-14 md:py-20">
             <div className="max-w-2xl text-center md:text-left">
               <span
                 className="badge mb-5 border border-white/25 px-4 py-1.5 text-xs sm:text-sm"
